@@ -1,4 +1,4 @@
-# WebAssembly (Spin) で作る『脱Docker』な超軽量Webアプリ
+# WebAssemblyで作る『脱Docker』な超軽量Webアプリ
 
 ## 概要
 
