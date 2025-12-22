@@ -1,0 +1,17 @@
+{
+  "name": "Backend Container",
+  "dockerComposeFile": [
+    "../../compose.yml"
+  ],
+  "service": "backend",
+  "workspaceFolder": "/workspace/backend",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff"
+      ]
+    }
+  }
+}

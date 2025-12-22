@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+pymysql
+
+spin-sdk == 3.4.1
+componentize-py == 0.17.2
