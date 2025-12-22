@@ -15,15 +15,16 @@
 
 ```
 .
-├── backend/           # WebAssembly バックエンドアプリケーション
-│   ├── app/
-│   │   ├── app.py     # Python アプリケーションコード
-│   │   └── spin.toml  # Spin 設定ファイル
-│   └── requirements.txt
-├── frontend/          # フロントエンドアプリケーション
-├── compose.yml        # Docker Compose 設定（比較用）
+├── backend/           
+│   └── app/
+│       ├── app.py          # Python アプリコード
+│       ├── spin.toml       # Spin 設定ファイル
+│       └── requirements.txt
+├── frontend/          
 └── README.md
 ```
+
+**重要**: Dockerfileは不要！`spin.toml` だけでアプリが動きます。
 
 ## 必要な環境
 
@@ -45,17 +46,23 @@ curl -fsSL https://developer.fermyon.com/downloads/install.sh | bash
 pip install componentize-py
 ```
 
-## 実行方法
+## クイックスタート
 
-### バックエンド (Spin)
+たった3行でアプリが起動！Dockerfileは不要です。
 
 ```bash
 cd backend/app
-spin build
-spin up
+pip install -r requirements.txt  # 初回のみ
+spin up --build
 ```
 
 アプリケーションが `http://localhost:3000` で起動します。
+
+ブラウザまたはcurlでアクセス：
+```bash
+curl http://localhost:3000
+# => Hello from Python!
+```
 
 ## 開発
 
@@ -70,12 +77,27 @@ Pythonファイルやrequirements.txtの変更を検知して自動的にリビ�
 
 ## Docker との比較
 
+### 従来の方法 (Docker)
+- `Dockerfile` を書く（20-30行）
+- `docker build` でイメージをビルド（数分）
+- `docker run` で起動（秒単位）
+- イメージサイズ: 数百MB〜数GB
+
+### Spin の方法
+- `spin.toml` だけ（10行程度）
+- `spin up --build` だけで起動（秒単位）
+- バイナリサイズ: 数MB
+
 | 項目 | Docker | WebAssembly (Spin) |
 |------|--------|-------------------|
+| 設定ファイル | Dockerfile (複雑) | spin.toml (シンプル) |
 | 起動時間 | 秒単位 | ミリ秒単位 |
 | メモリ使用量 | MB〜GB | KB〜MB |
 | イメージサイズ | 数百MB〜数GB | 数MB |
 | セキュリティ | コンテナ分離 | Wasmサンドボックス |
+
+### Docker関連ファイル（参考用）
+プロジェクトには `.docker-reference` という拡張子のファイルがあります。これらは従来のDocker方式との比較用に残してあります。
 
 ## ライセンス
 
